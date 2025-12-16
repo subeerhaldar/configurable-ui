@@ -1,0 +1,33 @@
+{
+  "id": "contact",
+  "route": "contact",
+  "title": "Contact Us",
+  "description": "Get in touch",
+  "sections": [
+    {
+      "id": "form",
+      "title": "Contact Form",
+      "layout": "grid",
+      "controls": [
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "type": "textarea",
+          "label": "Message",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

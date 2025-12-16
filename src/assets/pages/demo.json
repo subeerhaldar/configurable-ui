@@ -1,0 +1,228 @@
+{
+  "id": "demo",
+  "route": "demo",
+  "title": "Demo Page",
+  "description": "Showcase of all form controls and cascading rules",
+  "sections": [
+    {
+      "id": "personal",
+      "title": "Personal Information",
+      "layout": "grid",
+      "controls": [
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Full Name",
+          "placeholder": "Enter your full name",
+          "required": true,
+          "helpText": "Your complete name as per ID",
+          "cssClass": "md:col-span-1"
+        },
+        {
+          "id": "age",
+          "type": "number",
+          "label": "Age",
+          "placeholder": "Your age",
+          "required": true,
+          "validation": [
+            {
+              "type": "min",
+              "value": 0,
+              "message": "Age must be positive"
+            },
+            {
+              "type": "max",
+              "value": 120,
+              "message": "Age must be realistic"
+            }
+          ],
+          "cssClass": "md:col-span-1"
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email Address",
+          "placeholder": "your@email.com",
+          "required": true,
+          "cssClass": "md:col-span-1"
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "label": "Password",
+          "placeholder": "Create a strong password",
+          "required": true,
+          "validation": [
+            {
+              "type": "minLength",
+              "value": 8,
+              "message": "Password must be at least 8 characters"
+            }
+          ],
+          "cssClass": "md:col-span-1"
+        },
+        {
+          "id": "bio",
+          "type": "textarea",
+          "label": "Biography",
+          "placeholder": "Tell us about yourself",
+          "helpText": "Optional personal description",
+          "cssClass": "md:col-span-2"
+        }
+      ]
+    },
+    {
+      "id": "preferences",
+      "title": "Preferences",
+      "layout": "grid",
+      "controls": [
+        {
+          "id": "country",
+          "type": "dropdown",
+          "label": "Country",
+          "options": [
+            { "label": "Select Country", "value": "" },
+            { "label": "India", "value": "India" },
+            { "label": "USA", "value": "USA" },
+            { "label": "UK", "value": "UK" }
+          ],
+          "required": true,
+          "cssClass": "md:col-span-1",
+          "rules": [
+            {
+              "condition": "country == 'India'",
+              "actions": [
+                { "type": "show", "target": "state" }
+              ]
+            },
+            {
+              "condition": "country == 'USA'",
+              "actions": [
+                { "type": "show", "target": "state" },
+                { "type": "setOptions", "target": "state", "value": [
+                  { "label": "California", "value": "CA" },
+                  { "label": "New York", "value": "NY" },
+                  { "label": "Texas", "value": "TX" }
+                ]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state",
+          "type": "dropdown",
+          "label": "State",
+          "visible": false,
+          "options": [
+            { "label": "Select State", "value": "" },
+            { "label": "Maharashtra", "value": "MH" },
+            { "label": "Karnataka", "value": "KA" },
+            { "label": "Delhi", "value": "DL" }
+          ],
+          "cssClass": "md:col-span-1"
+        },
+        {
+          "id": "interests",
+          "type": "multiselect",
+          "label": "Interests",
+          "options": [
+            { "label": "Technology", "value": "tech" },
+            { "label": "Sports", "value": "sports" },
+            { "label": "Music", "value": "music" },
+            { "label": "Travel", "value": "travel" }
+          ],
+          "helpText": "Select multiple interests",
+          "cssClass": "md:col-span-2"
+        },
+        {
+          "id": "gender",
+          "type": "radio",
+          "label": "Gender",
+          "options": [
+            { "label": "Male", "value": "male" },
+            { "label": "Female", "value": "female" },
+            { "label": "Other", "value": "other" }
+          ],
+          "cssClass": "md:col-span-2"
+        },
+        {
+          "id": "newsletter",
+          "type": "checkbox",
+          "label": "Subscribe to Newsletter",
+          "defaultValue": true,
+          "cssClass": "md:col-span-1"
+        },
+        {
+          "id": "notifications",
+          "type": "toggle",
+          "label": "Enable Notifications",
+          "defaultValue": false,
+          "cssClass": "md:col-span-1"
+        },
+        {
+          "id": "birthdate",
+          "type": "date",
+          "label": "Birth Date",
+          "cssClass": "md:col-span-1",
+          "rules": [
+            {
+              "condition": "age < 18",
+              "actions": [
+                { "type": "disable", "target": "notifications" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "profilePic",
+          "type": "file",
+          "label": "Profile Picture",
+          "helpText": "Upload a JPG or PNG file",
+          "cssClass": "md:col-span-1"
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Feedback",
+      "layout": "grid",
+      "controls": [
+        {
+          "id": "satisfaction",
+          "type": "label",
+          "label": "How satisfied are you with our service?",
+          "cssClass": "md:col-span-2"
+        },
+        {
+          "id": "rating",
+          "type": "questionnaire",
+          "label": "Service Rating",
+          "options": [
+            { "label": "Excellent", "value": "excellent" },
+            { "label": "Good", "value": "good" },
+            { "label": "Average", "value": "average" },
+            { "label": "Poor", "value": "poor" }
+          ],
+          "helpText": "Check all that apply",
+          "cssClass": "md:col-span-2"
+        },
+        {
+          "id": "comments",
+          "type": "textarea",
+          "label": "Additional Comments",
+          "placeholder": "Any other feedback?",
+          "cssClass": "md:col-span-2"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "condition": "age < 18",
+      "actions": [
+        { "type": "hide", "target": "password" },
+        { "type": "setValue", "target": "newsletter", "value": false }
+      ]
+    }
+  ]
+}

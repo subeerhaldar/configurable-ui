@@ -1,0 +1,20 @@
+{
+  "id": "about",
+  "route": "about",
+  "title": "About",
+  "description": "About our application",
+  "sections": [
+    {
+      "id": "info",
+      "title": "About Us",
+      "layout": "grid",
+      "controls": [
+        {
+          "id": "aboutText",
+          "type": "label",
+          "label": "This is a configurable UI application built with Angular 20."
+        }
+      ]
+    }
+  ]
+}
